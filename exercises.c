@@ -52,13 +52,7 @@ Crea una función que reciba una lista de enteros (int*) y
 retorne la suma de sus elementos.
 */
 int sumaLista(List *L) {
-   int suma = 0;
-   void* aux = first(L);
-   while(aux != NULL){
-      suma += *(int*)aux;
-      aux = next(L);
-   }
-   return suma;
+   return 0;
 }
 
 /*
@@ -82,19 +76,6 @@ Puedes usar una pila auxiliar.
 */
 
 void copia_pila(Stack* P1, Stack* P2) {
-   Stack* auxStack = create_stack();
-   void* aux;
-   while(top(P1) != NULL){
-      aux = top(P1);
-      push(auxStack, aux);
-      pop(P1);
-   }
-   while(top(auxStack) != NULL){
-      aux = top(auxStack);
-      push(P2, aux);
-      push(P1, aux);
-      pop(auxStack);
-   }
 }
 
 /*
@@ -107,4 +88,3 @@ paraéntesis balanceados. Retorna 1 si están balanceados,
 int parentesisBalanceados(char *cadena) {
    return 0;
 }
-
