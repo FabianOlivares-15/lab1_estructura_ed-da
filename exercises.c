@@ -53,8 +53,12 @@ retorne la suma de sus elementos.
 */
 int sumaLista(List *L) {
    int suma = 0;
-   void* aux = 
-   return 0;
+   void* aux = first(L);
+   while(aux != NULL){
+      suma += *(int*)aux;
+      aux = next(L);
+   }
+   return suma;
 }
 
 /*
