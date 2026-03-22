@@ -21,3 +21,15 @@ Sun Mar 22 03:19:03 PM UTC 2026:
  tests:  1|4
 total_score: 10/70
 4c0cf94
+Sun Mar 22 03:29:44 PM UTC 2026: 
+ exercises.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+Compilation failed
+In file included from test.c:5:
+exercises.c: In function ‘copia_pila’:
+exercises.c:85:4: error: ‘auxStack’ undeclared (first use in this function); did you mean ‘Stack’?
+   85 |    auxStack = create_stack();
+      |    ^~~~~~~~
+      |    Stack
+exercises.c:85:4: note: each undeclared identifier is reported only once for each function it appears in
+d870ac4
