@@ -133,8 +133,9 @@ int parentesisBalanceados(char *cadena) {
          if(actual == ']' && tope == '[') return 1;
       }
    }
-   if(top(pila) != NULL){
+   if(top(pila) == NULL){
       return 1;
    }
-   else return 0;
+   else 
+      return 0;
 }
