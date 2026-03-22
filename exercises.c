@@ -117,5 +117,24 @@ paraéntesis balanceados. Retorna 1 si están balanceados,
 */
 
 int parentesisBalanceados(char *cadena) {
-   return 0;
+   Stack* pila = create_stack();
+   for(int i = 0; i < strlen(cadena); i++){
+      const char actual = cadena[i];
+      if(actual == '(' || actual == '{' || actual == '['){
+         push(pila, &cadena[i]);
+      }
+      if(actual == ')' || actual == '}' || actual == ']'){
+         if(top(pila) == NULL)
+            return 0;
+         char tope = *(char*)top(pila);
+         pop(pila);
+         if(actual == ')' && tope == '(') return 1;
+         if(actual == '}' && tope == '{') return 1;
+         if(actual == ']' && tope == '[') return 1;
+      }
+   }
+   if(top(pila) != NULL){
+      return 0;
+   }
+   else return 1;
 }
