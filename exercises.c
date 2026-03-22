@@ -43,6 +43,11 @@ Al finalizar retorna la lista creada.
 
 List* crea_lista() {
    List* L = create_list();
+   for(int i = 1; i <= 10; i++){
+      int* elemento = malloc(sizeof(int));
+      *elemento = i;
+      pushBack(L, elemento);
+   }
    return L;
 }
 
@@ -52,7 +57,14 @@ Crea una función que reciba una lista de enteros (int*) y
 retorne la suma de sus elementos.
 */
 int sumaLista(List *L) {
-   return 0;
+   int suma = 0;
+   void* aux = first(L);
+   while(aux != NULL){
+      suma += *(int*)aux;
+      aux = next(L);
+   }
+   
+   return suma;
 }
 
 /*
@@ -76,6 +88,19 @@ Puedes usar una pila auxiliar.
 */
 
 void copia_pila(Stack* P1, Stack* P2) {
+   Stack* auxStack = create_stack();
+   void* aux;
+   while(top(P1) != NULL){
+      aux = top(P1);
+      push(auxStack, aux);
+      pop(P1);
+   } 
+   while(top(auxStack) != NULL){
+      aux = top(auxStack);
+      push(P2, aux);
+      push(P1, aux);
+      pop(auxStack);
+   }
 }
 
 /*
